@@ -1,6 +1,6 @@
-# Tenable Attack Surface Management
+# Tenable One Attack Surface Management
 
-Product package for **Tenable Attack Surface Management** in the ZeroBias catalog. Tenable Attack Surface Management (formerly Tenable.asm) is a product from Tenable that maps and monitors an organization's internet-facing assets. It is part of the Tenable One platform, and Tenable now markets it as Tenable One Attack Surface Management.
+Product package for **Tenable One Attack Surface Management** in the ZeroBias catalog. Tenable One Attack Surface Management (formerly Tenable.asm and Tenable Attack Surface Management) is a product from Tenable that maps and monitors an organization's internet-facing assets. It is part of the Tenable One platform.
 
 ## Key capabilities
 
