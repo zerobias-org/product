@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.5](https://github.com/zerobias-org/product/compare/aws-elasticsearch-v2.0.4...aws-elasticsearch-v2.0.5) (2026-12-18)
+
+### Bug Fixes
+
+* **product:** retire 8 duplicate and 2 placeholder products, remove 4 retired folders (task-65) ([#88](https://github.com/zerobias-org/product/pull/88)) ([f81e27f](https://github.com/zerobias-org/product/commit/f81e27f38a8d1bda9ad2ca146dc8cbafb7577715))
+
 ## [2.0.1](https://github.com/zerobias-org/product/compare/@zerobias-org/product-amazon-aws-elasticsearch@2.0.1-rc.2...@zerobias-org/product-amazon-aws-elasticsearch@2.0.1) (2025-10-15)
 
 **Note:** Version bump only for package @zerobias-org/product-amazon-aws-elasticsearch
