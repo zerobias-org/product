@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.5](https://github.com/zerobias-org/product/compare/vmware-workspace-v2.0.4...vmware-workspace-v2.0.5) (2026-12-18)
+
+### Bug Fixes
+
+* **product:** retire VMware Workspace ONE, replaced by Omnissa Workspace ONE UEM (task-65) ([#91](https://github.com/zerobias-org/product/pull/91)) ([5b1d2ae](https://github.com/zerobias-org/product/commit/5b1d2aecd6431496748e833f6b2a2d594d0e6007))
+
 ## [2.0.1](https://github.com/zerobias-org/product/compare/@zerobias-org/product-vmware-workspace@2.0.1-rc.2...@zerobias-org/product-vmware-workspace@2.0.1) (2025-10-15)
 
 **Note:** Version bump only for package @zerobias-org/product-vmware-workspace
