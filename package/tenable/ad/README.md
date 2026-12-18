@@ -1,6 +1,6 @@
-# Tenable Identity Exposure
+# Tenable One Identity Exposure
 
-Product package for **Tenable Identity Exposure** in the ZeroBias catalog. Tenable Identity Exposure (formerly Tenable.ad) is a product from Tenable that finds and helps fix weaknesses in Active Directory and Microsoft Entra ID. It is part of the Tenable One platform, and Tenable now markets it as Tenable One Identity Exposure.
+Product package for **Tenable One Identity Exposure** in the ZeroBias catalog. Tenable One Identity Exposure (formerly Tenable.ad and Tenable Identity Exposure) is a product from Tenable that finds and helps fix weaknesses in Active Directory and Microsoft Entra ID. It is part of the Tenable One platform.
 
 ## Key capabilities
 

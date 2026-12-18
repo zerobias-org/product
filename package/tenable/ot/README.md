@@ -1,6 +1,6 @@
-# Tenable OT Security
+# Tenable One OT Exposure
 
-Product package for **Tenable OT Security** in the ZeroBias catalog. Tenable OT Security (formerly Tenable.ot) is a product from Tenable for operational technology (OT) and industrial control system environments. Tenable now also markets it as Tenable One OT Exposure.
+Product package for **Tenable One OT Exposure** in the ZeroBias catalog. Tenable One OT Exposure (formerly Tenable.ot and Tenable OT Security) is a product from Tenable for operational technology (OT) and industrial control system environments.
 
 ## Key capabilities
 

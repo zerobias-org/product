@@ -1,6 +1,10 @@
-# AWS Cost Explorer Service
+# AWS Cost Explorer API
 
-Product package for **AWS Cost Explorer Service** in the ZeroBias catalog. AWS Cost Explorer is a tool from Amazon Web Services (AWS) for viewing and analyzing AWS costs and usage. The Cost Explorer API gives programmatic access to the same data.
+Product package for **AWS Cost Explorer API** in the ZeroBias catalog. The AWS Cost Explorer API gives programmatic access to the cost and usage data of AWS Cost Explorer, a tool from Amazon Web Services (AWS) for viewing and analyzing AWS costs and usage.
+
+## Catalog notes
+
+- AWS Cost Explorer itself has its own entry, `amazon.aws.costexplorer`.
 
 ## Key capabilities
 
