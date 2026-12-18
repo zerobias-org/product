@@ -1,6 +1,10 @@
-# Azure Blob Storage
+# Azure Blob Storage API
 
-Product package for **Azure Blob Storage** in the ZeroBias catalog. Azure Blob Storage is the Microsoft Azure object storage service for unstructured data. This package covers the Blob service API.
+Product package for **Azure Blob Storage API** in the ZeroBias catalog. The Azure Blob Storage API (Blob service REST API) is the REST API of Azure Blob Storage, the Microsoft Azure object storage service for unstructured data.
+
+## Catalog notes
+
+- Azure Blob Storage itself has its own entry, `microsoft.azure.blobstorage`.
 
 ## Key capabilities
 

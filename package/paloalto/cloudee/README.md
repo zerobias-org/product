@@ -1,6 +1,6 @@
-# Prisma Cloud
+# Cortex Cloud
 
-Product package for **Prisma Cloud** in the ZeroBias catalog. Prisma Cloud is a cloud security platform from Palo Alto Networks. This entry covers Prisma Cloud Compute, the part that protects hosts, containers and serverless functions in any cloud.
+Product package for **Cortex Cloud** in the ZeroBias catalog. Cortex Cloud is a cloud security platform from Palo Alto Networks, the next version of Prisma Cloud. This entry covers Prisma Cloud Compute, the part that protects hosts, containers and serverless functions in any cloud.
 
 ## Catalog notes
 
