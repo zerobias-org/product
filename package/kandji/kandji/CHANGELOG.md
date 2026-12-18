@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.6](https://github.com/zerobias-org/product/compare/kandji-kandji-v2.0.5...kandji-kandji-v2.0.6) (2026-12-18)
+
+### Bug Fixes
+
+* **product:** correct 8 wrong product names, apply 80 vendor renames, rename 2 API entries (task-65) ([#87](https://github.com/zerobias-org/product/pull/87)) ([e156382](https://github.com/zerobias-org/product/commit/e156382f447b4651f2504ad8b41d28bd53717de2))
+
 ## [2.0.5](https://github.com/zerobias-org/product/compare/kandji-kandji-v2.0.4...kandji-kandji-v2.0.5) (2026-12-16)
 
 ### Bug Fixes
