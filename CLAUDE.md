@@ -158,8 +158,8 @@ shadows a valid keyring login (`gh auth status` exposes it).
 The content SDLC (the skill owns the details — don't restate them here):
 
 1. scaffold → `zbb --slot <slot> gate` (never bare `./gradlew`) → commit `gate-stamp.json`
-2. **Catalog package** (default): PR → base **`dev`** (same as
-   vendor/suite/schema), no `zerobias.orgId`.
+2. **Catalog package** (default): PR → the merge target
+   (the task's `mergeTarget`, else `main`), no `zerobias.orgId`.
 3. **Org-only package** (`zerobias.orgId` set): `publishOrg` → load into that
    org → verify → 🙋 explicit user sign-off.
 
@@ -168,7 +168,7 @@ content type, not something specific to products. See the dataloader's
 `docs/STABLE_IDS.md` ("Declared-owner validation", "Promotion").
 
 **No ZeroBias org?** (external contributors): stop after the gate and open
-the PR against `dev`. See [CONTRIBUTING.md](CONTRIBUTING.md).
+the PR against the merge target. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 One-time credential setup (all three credential homes, check-first):
 `./scripts/setup-org-credentials.sh` — run it yourself in a normal
@@ -181,9 +181,8 @@ Use the skill: `/migrate-packages [<v>/<p> ...|<v>/<s>/<p> ...]`. See [.claude/s
 
 ## Branches
 
-- `dev` — **all package PRs target it**; bottom of the promotion chain. A merge publishes the `dev` prerelease line (dist-tag `dev`).
-- `qa`, `uat`, `main` — promotion targets, reached by merging the branch below (`dev → qa → uat → main`); `main` publishes `latest` and is the default branch. After a main publish the sync job propagates main → uat → qa → dev. The promotion-order check warns on PRs that skip a step.
-- **Exception — non-package work** (skills, docs, scripts, `zbb.yaml`, workflows) may PR straight to `main`: nothing publishes, and the sync carries it down.
+- `main` — the default branch and the default PR target, packages included; a ZeroBias task's `mergeTarget` overrides it. A package merge publishes `latest`, then the sync job propagates main → uat → qa → dev.
+- `dev`, `qa`, `uat` — environment branches. A merge to `dev` publishes the `dev` prerelease line (dist-tag `dev`); from there a change reaches `main` by promotion (`dev → qa → uat → main`). The promotion-order check comments on PRs that skip a step, package PRs into `main` included; that is advisory.
 
 ## Commit format
 

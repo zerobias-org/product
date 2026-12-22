@@ -2,7 +2,7 @@
 name: create-product
 description: >-
   Create a new product package and take it through the content SDLC. A
-  catalog product (the default) goes scaffold → gradle gate → PR to dev. An
+  catalog product (the default) goes scaffold → gradle gate → PR. An
   org-only product (zerobias.orgId set, privately owned by one org) goes
   scaffold → gate → publishOrg + org load → user verifies the org artifact.
   USE THIS when the user says "add product X", "register <vendor>'s <tool> as
@@ -34,12 +34,12 @@ every row it loads is privately owned by that org. For this product:
 ```
 Phase 0 prerequisites (hard gate — /prerequisites must report READY)
 Phase 1 resolve + existence check (product AND its vendor/suite parents)
-Phase 2 branch (from dev)
+Phase 2 branch (from the merge target)
 Phase 3 scaffold + author content   ← orgId ONLY for an org-only product
 Phase 4 gate                        ← git add BEFORE gating
 Phase 5 publishOrg + org load       ← org-only product only
 Phase 6 user verifies org artifact  ← org-only product only; 🙋 sign-off
-Phase 7 PR --base dev               ← catalog product
+Phase 7 PR to the merge target      ← catalog product
 ```
 
 **Two parent types (decide in Phase 1, before scaffolding):**
@@ -171,19 +171,18 @@ raw HTTP calls if it's missing; stop and have it installed instead.
 
 ## Phase 2 — branch first (never commit on dev or main)
 
+`<mergeTarget>` is the branch this work goes into: the ZeroBias task's
+`customFields.mergeTarget`, or `main` when there is no task or it is empty.
+
 ```bash
 git fetch origin
-git switch -c feat/product-<vendorCode>-<productCode> origin/dev
+git switch -c feat/product-<vendorCode>-<productCode> origin/<mergeTarget>
 # suite-parented: feat/product-<vendorCode>-<suiteCode>-<productCode>
 ```
 
-**This repo's PRs target `dev`**, like vendor/suite/schema — the bottom of the
-promotion chain `dev → qa → uat → main`.
-A merge to `dev` publishes the `dev` prerelease line (dist-tag `dev`); promotion
-up the chain is a later, separate merge, and only `main` publishes `latest`. The
-promotion-order check warns on any PR that skips a step. Branch from
-`origin/dev`, PR back to `dev`. (Non-package work — skills, docs, scripts — may
-still PR straight to `main`; nothing publishes and the sync carries it down.)
+A merge to `main` publishes `latest`, and the sync carries it down to `uat`,
+`qa` and `dev`. The promotion-order check may comment that a PR skips a step;
+that is advisory.
 
 ## Phase 3 — scaffold + author
 
@@ -372,7 +371,7 @@ shared catalog later is a promotion (dataloader `docs/STABLE_IDS.md`,
 "Promotion"), not deleting `orgId` — confirm with the user and platform
 before doing it.
 
-## Phase 7 — PR to dev (catalog product)
+## Phase 7 — PR to the merge target (catalog product)
 
 1. Confirm `package.json` has **no** `zerobias.orgId` and the committed
    `gate-stamp.json` is valid
@@ -385,10 +384,10 @@ git commit -m "feat(product-<vendorCode>-<productCode>): add <Product Name>"
 git push -u origin feat/product-<vendorCode>-<productCode>
 ```
 
-3. PR against **dev** (this repo's PR base — see Phase 2):
+3. PR against `<mergeTarget>` (see Phase 2):
 
 ```bash
-gh pr create --base dev \
+gh pr create --base <mergeTarget> \
   --title "feat(product-<vendorCode>-<productCode>): add <Product Name>" \
   --body "…summary, parent type + chain, validation checklist (gate ✓,
           gate-stamp committed ✓, no zerobias.orgId ✓), and

@@ -58,14 +58,13 @@ You can validate everything except the platform load locally.
    expected in this lane; everything else must pass. The run writes
    `package/<path>/gate-stamp.json` — commit it.
 
-5. **PR against `dev`** (the bottom of the promotion chain, same as the
-   sibling content repos). Maintainers review before merge; CI loads the
-   product into the catalog after it merges.
+5. **PR against `main`** (same as vendor and suite). Maintainers review
+   before merge; CI loads the product into the catalog after it merges.
 
 ## Lane 2 — ZeroBias platform users
 
 A **catalog** product (shared content, the usual case) follows the same flow
-as Lane 1: gate → PR against `dev`, with no `zerobias.orgId`. An
+as Lane 1: gate → PR against `main`, with no `zerobias.orgId`. An
 **org-only** product (`zerobias.orgId` set) is loaded into your org with
 `publishOrg` and verified there; it is not a PR to the shared catalog.
 `zerobias.orgId` declares the package's owner for every content type (see
@@ -80,7 +79,7 @@ the dataloader's `docs/STABLE_IDS.md`).
    ```
 
 2. In the session, say **"make product \<name\>"**. The skill asks which
-   kind it is and runs scaffold → gate → PR against `dev` (catalog), or
+   kind it is and runs scaffold → gate → PR against `main` (catalog), or
    scaffold → gate → `publishOrg` → you verify the org artifact (org-only).
 
 Notes for both lanes: commits follow Conventional Commits
